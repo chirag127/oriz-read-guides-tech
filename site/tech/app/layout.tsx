@@ -1,5 +1,4 @@
 import { AdsProvider } from '@chirag127/ads';
-import { Analytics, ConsentBanner } from '@chirag127/consent';
 import { themeInitScript } from '@chirag127/layout';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
@@ -43,12 +42,7 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
             {children}
           </BlogShell>
         </AdsProvider>
-        <ConsentBanner privacyHref="https://oriz.in/legal/privacy/" />
-        <Analytics
-          cloudflareToken={process.env.NEXT_PUBLIC_CF_BEACON_TOKEN}
-          ga4Id={process.env.NEXT_PUBLIC_GA4_ID}
-          clarityId={process.env.NEXT_PUBLIC_CLARITY_ID}
-        />
+        {/* Cloudflare Web Analytics is added at deploy time by oriz-site (owner 2026-12-20). No banner. */}
       </body>
     </html>
   );

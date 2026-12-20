@@ -46,10 +46,10 @@ generated:
 - Charts: CSS bars plus a data table in static HTML; Recharts loads by dynamic import near the viewport. Mermaid: source shown in HTML; mermaid.js loads near the viewport and re-renders on theme change.
 - Glossary popovers use the native Popover API (`components/mdx/GlossaryTerm.tsx`), no JavaScript.
 
-## SEO, consent, ads
+## SEO, analytics, ads
 
 - `@chirag127/seo`: page metadata with canonical `https://oriz.in/blog/ai/...`, JSON-LD Article, BreadcrumbList, FAQPage (parsed from the `## Frequently asked questions` section), WebSite on the home page, sitemap.
-- `@chirag127/consent`: Cloudflare beacon only when a token is set; GA4, Clarity, PostHog only after consent.
+- Analytics: Cloudflare Web Analytics only, added to every page at deploy time by oriz-site `scripts/deploy.mjs`. It is anonymous and sets no cookies. No consent banner, GA4, Clarity or PostHog (owner 2026-12-20). `tests/unit/trackers.test.ts` fails on tracker or banner code in `dist/`.
 - `@chirag127/ads`: off unless `NEXT_PUBLIC_ADS_ENABLED`, a client and a slot are set. No ad slot on posts with `sensitive: true`. The hub has no AI output panels.
 
 ## Hosting

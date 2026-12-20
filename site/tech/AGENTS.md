@@ -17,7 +17,9 @@ Static Next.js 16 blog hub served at `https://oriz.in/blog/tech/` from its own a
 - MDX compiled at build time (`@mdx-js/mdx`, `fumadocs-core/mdx-plugins` for GFM and Mermaid, `remark-math` plus `rehype-katex` for math, custom remark plugins for TOC, FAQ JSON-LD and glossary popovers). No MDX runtime ships to the browser.
 - Posts may use `Callout` (`note`, `info`, `tip`, `warning`), `NotAdvice`, `ToolLink` (label optional), `Chart` (`label`/`value` rows plus `unit`, or `xKey`/`series`), Mermaid blocks, GFM tables and `$...$` math. `$` before a digit in prose is treated as currency (`escapeCurrencyDollars` in `lib/mdx-config.ts`).
 - Kit: `@chirag127/layout` 0.2.1 (collapsible sidebar rail with hover and focus peek, Base UI tooltips). `vendor/` mirrors oriz-kit `.tarballs` at kit commit 4c246dd.
-- Shell, SEO, consent and ads come from vendored `@chirag127/*` tarballs in `vendor/`.
+- Shell, SEO and ads come from vendored `@chirag127/*` tarballs in `vendor/`.
+- No consent banner, GA4, Clarity or PostHog (owner 2026-12-20). Cloudflare Web Analytics is added at deploy
+  time by oriz-site `scripts/deploy.mjs`. `node scripts/check-trackers.ts` fails the build output on tracker or banner code.
 - Charts (`recharts`) and diagrams (`mermaid`) load lazily when near the viewport.
 - TypeScript strict, Biome, Vitest, Wrangler 4.173.1 (assets-only Worker, `assets.base_path: '/blog/tech'`, `not_found_handling: '404-page'`, `run_worker_first: false`).
 

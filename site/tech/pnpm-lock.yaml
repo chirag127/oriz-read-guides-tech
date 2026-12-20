@@ -191,9 +191,6 @@ importers:
       '@chirag127/ads':
         specifier: file:./vendor/chirag127-ads-0.2.0.tgz
         version: file:vendor/chirag127-ads-0.2.0.tgz(react@19.3.1)
-      '@chirag127/consent':
-        specifier: file:./vendor/chirag127-consent-0.2.0.tgz
-        version: file:vendor/chirag127-consent-0.2.0.tgz(react@19.3.1)
       '@chirag127/layout':
         specifier: file:./vendor/chirag127-layout-0.2.1.tgz
         version: file:vendor/chirag127-layout-0.2.1.tgz(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@playwright/test@1.65.2)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -429,13 +426,6 @@ packages:
 
   '@chirag127/ads@file:vendor/chirag127-ads-0.2.0.tgz':
     resolution: {integrity: sha512-OtvKly0ha/daC5LT51+hzz1fjla4nAHVb+VwNW1XxBhVoIr6fVCCtIeK4m+fe9URHnqff03PWDo25odaQbTJsQ==, tarball: file:vendor/chirag127-ads-0.2.0.tgz}
-    version: 0.2.0
-    engines: {node: '>=22.14.0'}
-    peerDependencies:
-      react: ^19.3.0
-
-  '@chirag127/consent@file:vendor/chirag127-consent-0.2.0.tgz':
-    resolution: {integrity: sha512-gIlqdzqNP+1YAAOV9W9YigBa5MQQvkCwouIsfbhLwCjF4EO1OxcK9iPWKZ/rT9p78UbSeqsHCT+thF+k9Sf31Q==, tarball: file:vendor/chirag127-consent-0.2.0.tgz}
     version: 0.2.0
     engines: {node: '>=22.14.0'}
     peerDependencies:
@@ -4030,10 +4020,6 @@ snapshots:
   '@chevrotain/utils@13.2.0': {}
 
   '@chirag127/ads@file:vendor/chirag127-ads-0.2.0.tgz(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-
-  '@chirag127/consent@file:vendor/chirag127-consent-0.2.0.tgz(react@19.3.1)':
     dependencies:
       react: 19.3.1
 

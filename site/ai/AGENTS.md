@@ -32,5 +32,5 @@ The AI tools and automation blog hub at `oriz.in/blog/ai/`. Read `okf/index.md` 
 - No AI calls at runtime or in CI. TL;DR is frontmatter; related posts and glossary popovers are built at build time.
 - Keep every page at or under 300 KB gzipped first-load JS. Heavy libraries (recharts, mermaid) load only by dynamic import.
 - Never add a CDN. Deploy only to `*.workers.dev`; `oriz.in` routes are added by the Finalize stage.
-- No ads on posts with `sensitive: true`. Trackers load only after consent.
+- No ads on posts with `sensitive: true`. No consent banner, GA4, Clarity or PostHog (owner 2026-12-20); Cloudflare Web Analytics is added at deploy time by oriz-site.
 - Never create `log.md`. Update okf notes in place.

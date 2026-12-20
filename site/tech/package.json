@@ -26,7 +26,6 @@
   },
   "dependencies": {
     "@chirag127/ads": "file:./vendor/chirag127-ads-0.2.0.tgz",
-    "@chirag127/consent": "file:./vendor/chirag127-consent-0.2.0.tgz",
     "@chirag127/layout": "file:./vendor/chirag127-layout-0.2.1.tgz",
     "@chirag127/seo": "file:./vendor/chirag127-seo-0.2.0.tgz",
     "@mdx-js/mdx": "3.1.1",

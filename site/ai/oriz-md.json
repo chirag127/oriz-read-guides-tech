@@ -1,0 +1,11 @@
+{
+  "topic": "ai",
+  "name": "AI",
+  "summary": "AI assistants, coding agents, local AI, prompts, media and pricing.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "note",
+    "TIP": "tip",
+    "WARNING": "warning"
+  }
+}

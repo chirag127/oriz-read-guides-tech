@@ -1,0 +1,14 @@
+{
+  "topic": "tech",
+  "name": "Tech",
+  "summary": "Phones, computers, privacy and security, scams and smart buying.",
+  "linkForm": "/blog/{slug}/",
+  "alerts": {
+    "NOTE": "note",
+    "TIP": "tip",
+    "WARNING": "warning"
+  },
+  "notAdvice": {
+    "true": "<NotAdvice />"
+  }
+}

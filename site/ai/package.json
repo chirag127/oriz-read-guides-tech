@@ -9,13 +9,13 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node ../../scripts/oriz-md.mjs mdx && astro dev",
+    "build": "node ../../scripts/oriz-md.mjs mdx && astro build",
     "preview": "astro preview --port 4324",
-    "typecheck": "astro check",
+    "typecheck": "node ../../scripts/oriz-md.mjs mdx && astro check",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "test": "vitest run",
+    "test": "node ../../scripts/oriz-md.mjs mdx && vitest run",
     "test:e2e": "playwright test",
     "check:budget": "node scripts/check-budget.ts",
     "check": "npm run typecheck && npm run lint && npm test",

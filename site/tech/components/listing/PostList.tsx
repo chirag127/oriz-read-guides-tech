@@ -8,7 +8,7 @@ export function PostCard({ post }: { readonly post: Post }) {
   const fm = post.frontmatter;
   const sub = findSubcategory(fm.category, fm.subcategory);
   return (
-    <li className="rounded-xl border bg-card p-5 transition-colors duration-150 hover:border-foreground/30 hover:bg-accent/40 motion-reduce:transition-none">
+    <li className="min-w-0 break-words rounded-xl border bg-card p-5 transition-colors duration-150 hover:border-foreground/30 hover:bg-accent/40 motion-reduce:transition-none">
       <p className="mb-1 flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
         {fm.type === 'pillar' && (
           <span className="rounded-full bg-primary px-2 py-0.5 text-primary-foreground">Full guide</span>
@@ -57,7 +57,7 @@ export function Pagination({
 }) {
   if (pages <= 1) return null;
   const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
-  const link = 'rounded-md border px-3 py-2 text-sm font-medium hover:bg-accent';
+  const link = 'inline-flex min-h-11 items-center justify-center rounded-md px-3 py-2 text-sm font-medium hover:bg-accent';
   return (
     <nav aria-label="Pages" className="flex flex-wrap items-center gap-2">
       {page > 1 && (
@@ -67,7 +67,7 @@ export function Pagination({
       )}
       {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
         n === page ? (
-          <span key={n} aria-current="page" className={`${link} bg-primary text-primary-foreground`}>
+          <span key={n} aria-current="page" className={`${link} bg-muted text-foreground`}>
             {n}
           </span>
         ) : (

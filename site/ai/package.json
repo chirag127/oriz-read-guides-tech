@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "AI tools and automation blog hub on oriz.in (/blog/ai/).",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.14.0"

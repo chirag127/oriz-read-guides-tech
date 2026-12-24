@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz blog tech knowledge
 description: Content layout, frontmatter, migration state and decisions for the tech, gadgets and digital safety blog hub (oriz.in/blog/tech/).
-license: "AGPL-3.0-or-later"
+license: "MIT"
 ---
 
 # Oriz blog tech knowledge

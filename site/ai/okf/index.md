@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz AI blog hub knowledge
 description: Content layout, frontmatter, migration and editorial decisions for the AI blog hub (oriz.in/blog/ai/).
-license: "AGPL-3.0-or-later"
+license: "MIT"
 ---
 
 # Oriz AI blog hub knowledge

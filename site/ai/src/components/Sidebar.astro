@@ -12,17 +12,17 @@ const groups = await getSidebarGroups()
 const path = Astro.url.pathname.startsWith(BASE_PATH) ? Astro.url.pathname.slice(BASE_PATH.length) || '/' : Astro.url.pathname
 const navLink = (active: boolean) =>
   cn(
-    buttonVariants({ variant: active ? 'default' : 'ghost', size: 'sm' }),
-    'h-auto w-full justify-start whitespace-normal py-1.5 text-left font-normal',
-    active && 'font-medium',
+    buttonVariants({ variant: 'ghost', size: 'sm' }),
+    'h-auto min-h-11 w-full justify-start rounded-[0.5rem] whitespace-normal py-2 text-left font-normal [overflow-wrap:anywhere] lg:min-h-9',
+    active && 'bg-muted font-medium text-foreground',
   )
 ---
-<button type="button" id="hub-drawer-open" class={cn(buttonVariants({ variant: 'outline' }), 'mb-4 gap-2 lg:hidden')} aria-controls="hub-side" aria-expanded="false">Categories</button>
+<button type="button" id="hub-drawer-open" class={cn(buttonVariants({ variant: 'ghost' }), 'mb-4 min-h-11 self-start gap-2 rounded-[0.5rem] lg:hidden')} aria-controls="hub-side" aria-expanded="false">Categories</button>
 <div id="hub-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
-<aside id="hub-side" aria-label="AI blog categories" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
+<aside id="hub-side" aria-label="AI blog categories" class="invisible fixed inset-y-0 left-0 z-50 w-72 max-w-[calc(100vw-2rem)] -translate-x-full overflow-y-auto overscroll-contain border-r bg-background p-4 transition-transform motion-reduce:transition-none lg:visible lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-lg lg:border">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
-    <button type="button" id="hub-drawer-close" class={buttonVariants({ variant: 'outline', size: 'sm' })}>Close</button>
+    <button type="button" id="hub-drawer-close" class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'min-h-11 rounded-[0.5rem]')}>Close</button>
   </div>
   <nav aria-label="AI hub pages" class="mb-4">
     <ul class="grid gap-1">
@@ -36,7 +36,7 @@ const navLink = (active: boolean) =>
       const open = category === g.slug || path.startsWith(`/${g.slug}/`)
       return (
         <details class="group mb-1" open={open}>
-          <summary class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-auto w-full cursor-pointer justify-start whitespace-normal py-1.5 text-left')}>{g.title} <span class="text-muted-foreground">({g.count})</span></summary>
+          <summary class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-auto min-h-11 w-full cursor-pointer justify-start rounded-[0.5rem] whitespace-normal py-2 text-left [overflow-wrap:anywhere] lg:min-h-9')}>{g.title} <span class="shrink-0 text-muted-foreground">({g.count})</span></summary>
           <ul class="mb-2 ml-2 grid gap-0.5 border-l pl-2">
             <li><a href={withBase(`/${g.slug}/`)} aria-current={path === `/${g.slug}/` ? 'page' : undefined} class={navLink(path === `/${g.slug}/`)}>All {g.title}</a></li>
             {g.items.map((i) => (
@@ -47,15 +47,16 @@ const navLink = (active: boolean) =>
       )
     })}
   </nav>
-  <p class="mt-4 px-2 text-sm"><a class="underline" href="https://oriz.in/blog/">All Oriz blog hubs</a></p>
+  <p class="mt-4 px-2 text-sm"><a class="underline underline-offset-4 hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2" href="https://oriz.in/blog/">All Oriz blog hubs</a></p>
 </aside>
 <script is:inline>
   (function () {
     var side = document.getElementById('hub-side'), bd = document.getElementById('hub-backdrop'), o = document.getElementById('hub-drawer-open'), c = document.getElementById('hub-drawer-close')
     if (!side || !o) return
-    function set(v) { side.classList.toggle('-translate-x-full', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)) }
+    function set(v) { side.classList.toggle('-translate-x-full', !v); side.classList.toggle('invisible', !v); bd.classList.toggle('hidden', !v); o.setAttribute('aria-expanded', String(v)); (v ? c : o).focus() }
     o.addEventListener('click', function () { set(true) })
     c.addEventListener('click', function () { set(false) })
     bd.addEventListener('click', function () { set(false) })
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && o.getAttribute('aria-expanded') === 'true') set(false) })
   })()
 </script>

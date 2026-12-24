@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Oriz Tech blog hub (oriz.in/blog/tech/): technology how-to, developer skills, gadgets, digital safety and accessibility guides. India first.",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.28.0",
   "engines": {
@@ -27,6 +27,8 @@
   "dependencies": {
     "@chirag127/ads": "file:./vendor/chirag127-ads-0.2.0.tgz",
     "@chirag127/layout": "file:./vendor/chirag127-layout-0.2.1.tgz",
+    "@chirag127/oriz-design": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../../../../../../../oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@chirag127/seo": "file:./vendor/chirag127-seo-0.2.0.tgz",
     "@mdx-js/mdx": "3.1.1",
     "clsx": "2.1.1",
@@ -56,6 +58,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "pagefind": "1.6.0",
+    "shadcn": "4.24.1",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
     "vitest": "5.1.2",

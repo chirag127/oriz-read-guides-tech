@@ -134,11 +134,11 @@ const guideRelated = related.map((r) => ({ title: r.title, href: withBase(`/${r.
             </CardContent>
           </Card>
         )}
-        <div class="prose mt-8"><post.Content components={components} /></div>
+        <div class="prose oriz-reading mt-8"><post.Content components={components} /></div>
       </div>
       {toc.length > 0 && (
         <aside class="hidden xl:block" aria-label="On this page">
-          <nav class="sticky top-6 text-sm">
+          <nav class="text-sm">
             <p class="mb-2 font-semibold">On this page</p>
             <ul class="grid gap-1.5 border-l pl-3">{toc.map((h) => <li class={h.depth === 3 ? 'pl-3' : ''}><a class="text-muted-foreground hover:text-foreground" href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
           </nav>

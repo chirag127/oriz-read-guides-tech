@@ -24,7 +24,7 @@ function Chip({
     <li>
       <Link
         href={href}
-        className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors duration-150 hover:bg-accent motion-reduce:transition-none"
+        className="inline-flex min-h-11 max-w-full items-center gap-1.5 rounded-md px-3 py-2 text-sm transition-colors duration-150 hover:bg-accent motion-reduce:transition-none"
       >
         {label}
         <span className="text-xs text-muted-foreground">{count}</span>
@@ -50,7 +50,7 @@ function HomeIntro({ posts }: { readonly posts: readonly Post[] }) {
             <li key={category.slug}>
               <Link
                 href={`/${category.slug}/`}
-                className="block h-full rounded-xl border bg-card p-4 transition-colors duration-150 hover:border-foreground/30 hover:bg-accent/40 motion-reduce:transition-none"
+                className="block h-full min-w-0 rounded-xl border bg-card p-4 transition-colors duration-150 hover:border-foreground/30 hover:bg-accent/40 motion-reduce:transition-none"
               >
                 <span className="font-semibold">{category.title}</span>
                 <span className="ml-2 text-sm text-muted-foreground">
@@ -120,7 +120,7 @@ export function ListingView({
   const showIntro = route.kind === 'home' && route.page === 1;
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-8">
+    <div className="mx-auto grid w-full min-w-0 max-w-6xl gap-8 break-words">
       {route.kind !== 'home' && <Breadcrumbs items={crumbs} />}
       {showIntro ? (
         <HomeIntro posts={posts} />

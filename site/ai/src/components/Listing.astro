@@ -1,5 +1,5 @@
 ---
-import { badgeVariants } from '@chirag127/oriz-shell/ui/badge'
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button'
 import { cn } from '@chirag127/oriz-shell'
 import Crumbs from './Crumbs.astro'
 import Pagination from './Pagination.astro'
@@ -31,7 +31,7 @@ const { title, description, crumbs, base, page, totalPages, totalItems, posts, c
 {chips.length > 0 && (
   <nav aria-label="Subcategories" class="mt-4 flex flex-wrap gap-2">
     {chips.map((c) => (
-      <a href={withBase(listingHref(c.href, 1))} aria-current={c.active ? 'page' : undefined} class={cn(badgeVariants({ variant: c.active ? 'default' : 'outline' }), 'h-7 px-3 text-sm')}>{c.title} <span class="tabular-nums">({c.count})</span></a>
+      <a href={withBase(listingHref(c.href, 1))} aria-current={c.active ? 'page' : undefined} class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-auto min-h-11 max-w-full rounded-[0.5rem] whitespace-normal px-3 py-2 text-sm [overflow-wrap:anywhere] sm:min-h-9', c.active && 'bg-muted font-medium text-foreground')}>{c.title} <span class="shrink-0 tabular-nums">({c.count})</span></a>
     ))}
   </nav>
 )}

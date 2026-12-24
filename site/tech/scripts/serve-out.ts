@@ -3,7 +3,7 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, isAbsolute, join, normalize, relative, resolve, sep } from 'node:path';
 
 const BASE = '/blog/tech';
 const root = resolve(process.cwd(), process.argv[2] ?? 'out');
@@ -44,8 +44,15 @@ if (!existsSync(root)) {
 }
 
 const server = createServer((req, res) => {
-  const url = new URL(req.url ?? '/', 'http://localhost');
-  const raw = decodeURIComponent(url.pathname);
+  let url: URL;
+  let raw: string;
+  try {
+    url = new URL(req.url ?? '/', 'http://localhost');
+    raw = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400).end('Bad path');
+    return;
+  }
   if (raw === '/' || raw === BASE) {
     res.writeHead(307, { location: `${BASE}/${url.search}` }).end();
     return;
@@ -56,7 +63,8 @@ const server = createServer((req, res) => {
   }
   const rel = raw.slice(BASE.length);
   const target = normalize(join(root, rel));
-  if (!target.startsWith(root)) {
+  const fromRoot = relative(root, target);
+  if (fromRoot === '..' || fromRoot.startsWith(`..${sep}`) || isAbsolute(fromRoot)) {
     res.writeHead(400).end('Bad path');
     return;
   }

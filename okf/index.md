@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: "oriz-read-guides-tech knowledge"
 description: "Repository scope, commands, and navigation for oriz-read-guides-tech within the ORIZ site family."
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # oriz-read-guides-tech knowledge

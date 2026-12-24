@@ -1,11 +1,59 @@
-@import "tailwindcss";
-@import "@chirag127/layout/theme.css";
+@import "@chirag127/oriz-design/globals.css";
+@import "@chirag127/oriz-shell/shell.css";
+@source "../node_modules/@chirag127/layout/dist";
+
+/* Preserve legacy layout utilities using the canonical neutral tokens. */
+:root {
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --destructive-foreground: var(--primary-foreground);
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+:where(h1, h2, h3, h4) {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 
 /* Long-form post text. Plain CSS on the theme tokens, so light and dark both work. */
 .post-body {
-  font-size: 1.0625rem;
+  max-width: 100%;
+  font-size: 1.125rem;
   line-height: 1.75;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.post-body :where(img, video, svg) {
+  max-width: 100%;
+  height: auto;
+}
+.post-body .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  padding-block: 0.25rem;
 }
 .post-body > * + * {
   margin-top: 1.1em;
@@ -27,6 +75,7 @@
 .post-body h4 {
   margin-top: 1.5em;
   font-weight: 650;
+  scroll-margin-top: 1rem;
 }
 .post-body a {
   color: var(--primary);
@@ -66,7 +115,9 @@
   padding: 0.1em 0.3em;
 }
 .post-body pre {
+  max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   background: var(--muted);
   border-radius: 0.5rem;
   padding: 1rem;
@@ -78,7 +129,9 @@
   padding: 0;
 }
 .post-body .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
 }
@@ -119,6 +172,7 @@
 }
 .term-pop {
   max-width: min(24rem, calc(100vw - 2rem));
+  overflow-wrap: anywhere;
   margin: auto;
   border: 1px solid var(--border);
   border-radius: 0.75rem;

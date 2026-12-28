@@ -1,5 +1,5 @@
 import { AdsProvider } from '@chirag127/ads';
-import { themeInitScript } from '@chirag127/layout';
+import { themeInitScript } from '@chirag127/oriz-shell/client';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { BlogShell } from '@/components/shell/BlogShell';
@@ -18,8 +18,8 @@ export const metadata: Metadata = pageMetadata({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f5f0' },
+    { media: '(prefers-color-scheme: dark)', color: '#111820' },
   ],
   colorScheme: 'light dark',
 };

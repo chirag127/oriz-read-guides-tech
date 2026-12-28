@@ -1,8 +1,9 @@
 'use client';
 
-import { SiteShell as KitShell, type PagefindModule, type SiteNav } from '@chirag127/layout';
+import type { PagefindModule, SiteNav } from '@chirag127/layout';
+import { OrizPageFrame } from '@chirag127/oriz-shell/react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { BASE_PATH, SITE } from '@/lib/site';
 
@@ -43,29 +44,59 @@ interface BlogShellProps {
 /** Client wrapper around the oriz-kit shell: current path, next/link and the Pagefind search. */
 export function BlogShell({ nav, footerCategories, children }: BlogShellProps) {
   const pathname = usePathname() ?? '/';
+  const router = useRouter();
   return (
-    <KitShell
-      brand={{ name: SITE.name, href: '/', icon: BRAND_ICON }}
-      nav={nav}
+    <div className="oriz-shell">
+    <OrizPageFrame
+      sidebar={{
+        label: nav.label,
+        items: [...(nav.items ?? []), ...(nav.bottomItems ?? [])].map((item) => ({
+          label: item.title,
+          href: item.href,
+        })),
+        groups: nav.groups?.map((group) => ({
+          label: group.title,
+          collapsible: true,
+          open: group.defaultOpen,
+          items: group.items.map((item) => ({ label: item.title, href: item.href })),
+        })),
+      }}
       currentPath={pathname}
       linkComponent={Link}
-      contentWidth="full"
-      settingsHref={false}
-      search={{ loadPagefind, placeholder: 'Search tech guides…', label: 'Search tech guides' }}
+      header={{
+        name: SITE.name,
+        homeHref: '/',
+        brandIcon: BRAND_ICON,
+        searchLabel: 'Search tech guides',
+        search: {
+          loadPagefind,
+          placeholder: 'Search tech guides…',
+          onNavigate: (url) => {
+            if (/^(?:https?:)?\/\//.test(url)) {
+              window.location.assign(url);
+            } else {
+              const local = url === BASE_PATH || url.startsWith(`${BASE_PATH}/`)
+                ? url.slice(BASE_PATH.length) || '/'
+                : url;
+              router.push(local);
+            }
+          },
+        },
+      }}
       footer={{
-        brandName: SITE.name,
-        tagline: SITE.description,
+        name: SITE.name,
+        blurb: SITE.description,
         columns: [
-          { title: 'Topics', items: footerCategories.slice(0, 4) },
-          { title: 'More topics', items: footerCategories.slice(4) },
+          { title: 'Topics', items: footerCategories.slice(0, 4).map((item) => ({ label: item.title, href: item.href })) },
+          { title: 'More topics', items: footerCategories.slice(4).map((item) => ({ label: item.title, href: item.href })) },
           {
             title: 'Oriz',
             items: [
-              { title: 'All blogs', href: 'https://oriz.in/blog/' },
-              { title: 'Free tools', href: 'https://oriz.in/tools/' },
-              { title: 'Glossary', href: '/glossary/' },
-              { title: 'Privacy', href: 'https://oriz.in/legal/privacy/' },
-              { title: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-tech' },
+              { label: 'All blogs', href: 'https://oriz.in/blog/' },
+              { label: 'Free tools', href: 'https://oriz.in/tools/' },
+              { label: 'Glossary', href: '/glossary/' },
+              { label: 'Privacy', href: 'https://oriz.in/legal/privacy/' },
+              { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-tech' },
             ],
           },
         ],
@@ -73,6 +104,7 @@ export function BlogShell({ nav, footerCategories, children }: BlogShellProps) {
       }}
     >
       {children}
-    </KitShell>
+    </OrizPageFrame>
+    </div>
   );
 }

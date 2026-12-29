@@ -1,5 +1,5 @@
 // Metadata and breadcrumb helpers on top of @chirag127/seo. Paths here are site paths without the base path.
-import { type BreadcrumbItem, buildMetadata, type SiteConfig } from '@chirag127/seo';
+import { type BreadcrumbItem, buildMetadata, type SiteConfig } from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 import { absoluteUrl, ORIGIN, SITE, SITE_URL, withBase } from './site.ts';
 

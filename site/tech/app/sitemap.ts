@@ -1,5 +1,5 @@
 // sitemap.xml at oriz.in/blog/tech/sitemap.xml. robots.txt is served by the oriz.in root site.
-import { buildSitemap } from '@chirag127/seo';
+import { buildSitemap } from '@chirag127/oriz-seo';
 import type { MetadataRoute } from 'next';
 import { siteData } from '@/lib/data';
 import { inCategory } from '@/lib/listing';

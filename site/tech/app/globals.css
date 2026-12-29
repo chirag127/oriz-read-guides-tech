@@ -1,6 +1,6 @@
-@import "@chirag127/oriz-design/globals.css";
-@import "@chirag127/oriz-shell/shell.css";
-@source "../node_modules/@chirag127/layout/dist";
+@import "@chirag127/oriz-theme/globals.css";
+@import "@chirag127/oriz-theme/shell.css";
+@import '@chirag127/oriz-react/sources.css';
 
 /* Preserve legacy layout utilities using the canonical neutral tokens. */
 :root {
@@ -40,7 +40,7 @@
 /* Long-form post text. Plain CSS on the theme tokens, so light and dark both work. */
 .post-body {
   max-width: 100%;
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.75;
   overflow-wrap: anywhere;
 }

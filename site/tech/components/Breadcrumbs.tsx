@@ -1,4 +1,4 @@
-import { breadcrumbListJsonLd, JsonLd } from '@chirag127/seo';
+import { breadcrumbListJsonLd, JsonLd } from '@chirag127/oriz-seo';
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { type Crumb, crumbsToJsonLdItems } from '@/lib/seo';

@@ -1,5 +1,5 @@
-import { AdsProvider } from '@chirag127/ads';
-import { themeInitScript } from '@chirag127/oriz-shell/client';
+import { AdsProvider } from '@chirag127/oriz-ads';
+import { themeInitScript } from '@chirag127/oriz-browser';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { BlogShell } from '@/components/shell/BlogShell';
@@ -34,10 +34,7 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-svh antialiased">
-        <AdsProvider
-          enabled={process.env.NEXT_PUBLIC_ADS_ENABLED}
-          client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
-        >
+        <AdsProvider enabled={false} client={undefined} consentRevision={1} routeClass="public">
           <BlogShell nav={buildNav(posts)} footerCategories={footerCategories}>
             {children}
           </BlogShell>

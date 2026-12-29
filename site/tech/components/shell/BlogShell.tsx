@@ -1,13 +1,15 @@
 'use client';
 
-import type { PagefindModule, SiteNav } from '@chirag127/layout';
-import { OrizPageFrame } from '@chirag127/oriz-shell/react';
+import type { SidebarProps } from '@chirag127/oriz-core';
+import type { PagefindLoader } from '@chirag127/oriz-search';
+import { OrizPageFrame } from '@chirag127/oriz-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { BASE_PATH, SITE } from '@/lib/site';
 
-type PagefindWithOptions = PagefindModule & { options?: (options: object) => Promise<void> };
+type PagefindModule = Awaited<ReturnType<PagefindLoader>>;
+type PagefindWithOptions = PagefindModule & { options?: (options: object) => Promise<void>; init?: () => Promise<void> };
 
 let pending: Promise<PagefindModule> | undefined;
 
@@ -36,7 +38,7 @@ const BRAND_ICON = (
 );
 
 interface BlogShellProps {
-  readonly nav: SiteNav;
+  readonly nav: SidebarProps;
   readonly footerCategories: readonly { title: string; href: string }[];
   readonly children: ReactNode;
 }
@@ -48,19 +50,7 @@ export function BlogShell({ nav, footerCategories, children }: BlogShellProps) {
   return (
     <div className="oriz-shell">
     <OrizPageFrame
-      sidebar={{
-        label: nav.label,
-        items: [...(nav.items ?? []), ...(nav.bottomItems ?? [])].map((item) => ({
-          label: item.title,
-          href: item.href,
-        })),
-        groups: nav.groups?.map((group) => ({
-          label: group.title,
-          collapsible: true,
-          open: group.defaultOpen,
-          items: group.items.map((item) => ({ label: item.title, href: item.href })),
-        })),
-      }}
+      sidebar={nav}
       currentPath={pathname}
       linkComponent={Link}
       header={{

@@ -1,5 +1,5 @@
 // Build-time data shared by every page: validated posts, the route list and the sidebar nav.
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+import type { SidebarNavGroup, SidebarProps } from '@chirag127/oriz-core';
 import { inSubcategory } from './listing.ts';
 import { loadPosts, type Post } from './posts.ts';
 import { buildRoutes, type Route } from './routes.ts';
@@ -27,18 +27,17 @@ export function siteData(): SiteData {
 }
 
 /** Left sidebar: one group per category with its subcategories that have posts. */
-export function buildNav(posts: readonly Post[]): SiteNav {
-  const groups: NavGroup[] = CATEGORIES.map((category) => ({
-    title: category.title,
+export function buildNav(posts: readonly Post[]): SidebarProps {
+  const groups: SidebarNavGroup[] = CATEGORIES.map((category) => ({
+    label: category.title,
+    collapsible: true,
     items: category.subcategories
       .filter((sub) => inSubcategory(posts, category.slug, sub.slug).length > 0)
-      .map((sub) => ({ title: sub.title, href: `/${category.slug}/${sub.slug}/` })),
-    hub: { title: `All of ${category.title.toLowerCase()}`, href: `/${category.slug}/` },
+      .map((sub) => ({ label: sub.title, href: `/${category.slug}/${sub.slug}/` })),
   }));
   return {
     label: 'Tech topics',
-    items: [{ title: 'Latest guides', href: '/' }],
+    items: [{ label: 'Latest guides', href: '/' }, { label: 'Glossary', href: '/glossary/' }],
     groups,
-    bottomItems: [{ title: 'Glossary', href: '/glossary/' }],
   };
 }

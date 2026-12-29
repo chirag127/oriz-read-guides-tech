@@ -1,5 +1,5 @@
-import { AdSlot } from '@chirag127/ads';
-import { articleJsonLd, faqPageJsonLd, JsonLd, type JsonLdObject } from '@chirag127/seo';
+import { AdSlot } from '@chirag127/oriz-ads';
+import { articleJsonLd, faqPageJsonLd, JsonLd, type JsonLdObject } from '@chirag127/oriz-seo';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { PostCard } from '@/components/listing/PostList';

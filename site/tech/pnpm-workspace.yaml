@@ -31,6 +31,13 @@ minimumReleaseAgeExclude:
   - vitest@5.1.2
   - katex@0.19.1
   - "@axe-core/playwright@4.14.1"
-# Kept in step with oriz-kit HEAD: any @chirag127/oz-ai request resolves to the vendored 3.0.0 tarball.
+packages: []
 overrides:
-  "@chirag127/oz-ai": "file:./vendor/chirag127-oz-ai-3.0.0.tgz"
+  "@chirag127/oriz-react": "file:./vendor/chirag127-oriz-react-0.1.0.tgz"
+  "@chirag127/oriz-theme": "file:./vendor/chirag127-oriz-theme-0.1.0.tgz"
+  "@chirag127/oriz-ui": "file:./vendor/chirag127-oriz-ui-0.1.0.tgz"
+  "@chirag127/oriz-core": "file:./vendor/chirag127-oriz-core-0.1.0.tgz"
+  "@chirag127/oriz-browser": "file:./vendor/chirag127-oriz-browser-0.1.0.tgz"
+  "@chirag127/oriz-search": "file:./vendor/chirag127-oriz-search-0.1.0.tgz"
+  "@chirag127/oriz-seo": "file:./vendor/chirag127-oriz-seo-0.2.0.tgz"
+  "@chirag127/oriz-ads": "file:./vendor/chirag127-oriz-ads-0.2.0.tgz"

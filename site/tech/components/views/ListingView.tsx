@@ -1,4 +1,4 @@
-import { AdSlot } from '@chirag127/ads';
+import { AdSlot } from '@chirag127/oriz-ads';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Pagination, PostList } from '@/components/listing/PostList';

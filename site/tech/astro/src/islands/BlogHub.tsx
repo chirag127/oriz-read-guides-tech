@@ -1,10 +1,10 @@
 import { ArrowRight, Clock, Calendar, Search, Laptop, Code, Smartphone, AppWindow, Shield, Accessibility, AlertTriangle, ShoppingCart, BookOpen } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Badge } from '@chirag127/oriz-shell/ui/badge';
-import { Button } from '@chirag127/oriz-shell/ui/button';
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
-import { Input } from '@chirag127/oriz-shell/ui/input';
-import { Label } from '@chirag127/oriz-shell/ui/label';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent } from '@chirag127/oriz-ui/card';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 type P = { t: string; d: string; c: string; ct: string; u: string; date: string; m: number; ts: number; isNew?: boolean };
 type Cat = { c: string; ct: string; n: number };
 const ICONS: Record<string, any> = { 'computers-and-home-tech': Laptop, 'developer-and-web': Code, 'phones-and-wearables': Smartphone, 'devices-and-apps': AppWindow, 'privacy-and-security': Shield, 'productivity-and-accessibility': Accessibility, 'scams-and-fraud': AlertTriangle, 'smart-buying-india': ShoppingCart };

@@ -21,5 +21,11 @@ export default defineConfig({
       ] },
     workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], navigateFallback: null, maximumFileSizeToCacheInBytes: 3 * 1024 * 1024 },
   })],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Prerender must not resolve the search renderer from the sibling Next root.
+    environments: {
+      prerender: { resolve: { noExternal: ['@chirag127/oriz-search'] } },
+    },
+  },
 });

@@ -1,6 +1,6 @@
 ---
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
-import Sidebar from '@chirag127/oriz-shell/Sidebar.astro';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
+import Sidebar from '@chirag127/oriz-astro/Sidebar.astro';
 import { pwaInfo } from 'virtual:pwa-info';
 import '../styles/global.css';
 import { BASE, nav } from '../layouts';
@@ -13,7 +13,21 @@ const items = groups[0].items;
   description={description}
   siteName="Oriz Tech"
   siteUrl="https://oriz.in/"
-  name="Oriz Tech"
+  name="Oriz"
+  section="Tech"
+  footer={{
+    home: { label: 'Oriz home', href: 'https://oriz.in/' },
+    name: "Oriz Tech",
+    blurb: "Plain guides to phones, laptops, Wi-Fi, privacy and scam defence in India.",
+    legal: [
+      { label: 'Privacy policy', href: '/legal/privacy/' },
+      { label: 'Terms of use', href: '/legal/terms/' },
+      { label: 'Cookies', href: '/legal/cookies/' },
+    ],
+    license: 'MIT',
+    sourceHref: 'https://github.com/chirag127',
+    copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `,
+  }}
   homeHref={BASE}
   badge="T"
   nav={[{ label: 'RSS', href: `${BASE}rss.xml` }, { label: 'About', href: `${BASE}about/` }, { label: 'Contact', href: `${BASE}contact/` }]}

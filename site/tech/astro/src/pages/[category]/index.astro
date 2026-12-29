@@ -1,5 +1,5 @@
 ---
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
+import { Card, CardContent } from '@chirag127/oriz-ui/card';
 import Base from '../../layouts/Base.astro';
 import { BASE, nav, title } from '../../layouts';
 export async function getStaticPaths() { const { cats } = await nav(); return cats.map((category) => ({ params: { category } })); }

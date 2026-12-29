@@ -1,4 +1,4 @@
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card'
+import { Card, CardContent } from '@chirag127/oriz-ui/card'
 
 interface Props {
   id: string

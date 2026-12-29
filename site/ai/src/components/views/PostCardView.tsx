@@ -1,5 +1,5 @@
-import { Badge } from '@chirag127/oriz-shell/ui/badge'
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card'
+import { Badge } from '@chirag127/oriz-ui/badge'
+import { Card, CardContent } from '@chirag127/oriz-ui/card'
 
 interface Props {
   href: string

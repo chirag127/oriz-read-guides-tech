@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@chirag127/oriz-shell/ui/breadcrumb'
+} from '@chirag127/oriz-ui/breadcrumb'
 
 interface Props {
   items: { title: string; href?: string }[]

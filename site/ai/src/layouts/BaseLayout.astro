@@ -1,6 +1,6 @@
 ---
 import '@/styles/global.css'
-import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
+import GuideLayout from '@chirag127/oriz-astro/GuideLayout.astro';
 import Sidebar from '@/components/Sidebar.astro'
 import { getActiveCategories } from '@/lib/posts.ts'
 import { site, withBase } from '@/lib/site.ts'
@@ -44,7 +44,20 @@ const guide = {
   siteUrl={site.url}
   jsonLd={jsonLd}
   noindex={noindex}
-  name="Oriz AI"
+  name="Oriz"
+  footer={{
+    home: { label: 'Oriz home', href: 'https://oriz.in/' },
+    name: "Oriz AI",
+    blurb: "India-first, source-checked guides to AI assistants, coding agents, local models and automation.",
+    legal: [
+      { label: 'Privacy policy', href: '/legal/privacy/' },
+      { label: 'Terms of use', href: '/legal/terms/' },
+      { label: 'Cookies', href: '/legal/cookies/' },
+    ],
+    license: 'MIT',
+    sourceHref: 'https://github.com/chirag127',
+    copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `,
+  }}
   homeHref={withBase('/')}
   section="AI"
   nav={nav}

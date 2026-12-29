@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-ui/card'
 
 interface Props {
   href: string

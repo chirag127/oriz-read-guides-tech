@@ -25,8 +25,8 @@ sources:
 
 ## In short
 
-- **Verify every inbound webhook cryptographically.** Anyone on the internet can POST to a public URL. Check Telegram's `X-Telegram-Bot-Api-Secret-Token` header and GitHub's `X-Hub-Signature-256` HMAC signature before acting.
-- **Reply fast, work asynchronously.** Both Telegram and GitHub expect a quick HTTP `200`. Acknowledge the webhook immediately and run builds or heavy work in the background.
+- **Authenticate every inbound webhook.** Anyone on the internet can POST to a public URL. Check Telegram's `X-Telegram-Bot-Api-Secret-Token` header and GitHub's `X-Hub-Signature-256` HMAC signature before acting.
+- **Reply promptly, work asynchronously.** Persist accepted work before acknowledging it, then process it separately. Handle redeliveries idempotently; an acknowledgement sent before durable storage can lose work.
 - **Wrap scheduled jobs so failures scream.** A cron job or Task Scheduler entry that fails silently at 03:00 is invisible until you need a backup that never ran.
 - **Skip self-hosted outbound mail servers.** Residential Indian IPs sit on global spam blocklists. Use **Cloudflare Email Routing** for free inbound domain forwarding (`you@yourdomain.com` to Gmail) and **Mailrise** (or a direct Telegram/ntfy webhook) to turn legacy SMTP alerts into chat notifications.
 
@@ -41,11 +41,65 @@ Polling (`getUpdates`) works for quick tests, but webhooks let your bot sit idle
 1. **Set a `secret_token` when calling `setWebhook`.** Telegram accepts a token of 1 to 256 characters (`A-Z`, `a-z`, `0-9`, `_`, `-`) and sends it on every delivery in the `X-Telegram-Bot-Api-Secret-Token` HTTP header.
 2. **Compare with constant-time equality** (`crypto.timingSafeEqual` in Node.js or `hmac.compare_digest` in Python) and reject anything missing or mismatched with HTTP `403`.
 
+The following **Linux** example is an intake-only, single-process durable queue. Save it as `telegram-queue.mjs`, create a private directory such as `mkdir -m 700 ./telegram-data`, set `TG_WEBHOOK_SECRET` to the same nonempty token supplied to `setWebhook`, and run `node telegram-queue.mjs`. It needs no packages. The directory must already exist on a local filesystem that honours file and directory `fsync`.
+
 ```javascript
 import crypto from "node:crypto";
 import http from "node:http";
+import { open } from "node:fs/promises";
+import path from "node:path";
 
-const SECRET = Buffer.from(process.env.TG_WEBHOOK_SECRET || "", "utf8");
+const token = process.env.TG_WEBHOOK_SECRET;
+if (!token || !/^[A-Za-z0-9_-]{1,256}$/.test(token)) {
+  throw new Error("Set TG_WEBHOOK_SECRET to the nonempty setWebhook secret token");
+}
+const SECRET = Buffer.from(token, "utf8");
+const MAX_BODY = 1024 * 1024;
+const MAX_QUEUE = 16 * 1024 * 1024;
+const directory = path.resolve("telegram-data");
+const queue = await open(path.join(directory, "updates.jsonl"), "a+", 0o600);
+// Persist the file and its directory entry before accepting requests.
+await queue.sync();
+const dir = await open(directory, "r");
+try { await dir.sync(); } finally { await dir.close(); }
+
+let size = (await queue.stat()).size;
+if (size > MAX_QUEUE) throw new Error("Queue exceeds limit; operator intervention required");
+const contents = await queue.readFile();
+const lastNewline = contents.lastIndexOf(10);
+const completeSize = lastNewline + 1;
+// A crash may leave an incomplete final record; it was never acknowledged.
+if (completeSize !== size) {
+  await queue.truncate(completeSize);
+  await queue.sync();
+  size = completeSize;
+}
+const eventTypes = new Set([
+  "message", "edited_message", "channel_post", "edited_channel_post",
+  "business_connection", "business_message", "edited_business_message",
+  "deleted_business_messages", "guest_message", "message_reaction",
+  "message_reaction_count", "inline_query", "chosen_inline_result",
+  "callback_query", "widget_query", "shared_widget_query", "shipping_query",
+  "pre_checkout_query", "purchased_paid_media", "poll", "poll_answer",
+  "my_chat_member", "chat_member", "chat_join_request", "chat_boost",
+  "removed_chat_boost", "managed_bot", "subscription", "stopped_message_generation",
+]);
+
+const seen = new Set();
+for (const line of contents.subarray(0, completeSize).toString("utf8").split("\n")) {
+  if (!line) continue;
+  const update = JSON.parse(line);
+  if (!isUpdate(update)) throw new Error("Invalid queue record");
+  seen.add(update.update_id);
+}
+
+function isUpdate(value) {
+  if (value === null || typeof value !== "object" || Array.isArray(value) ||
+      !Number.isSafeInteger(value.update_id) || value.update_id < 0) return false;
+  const events = Object.entries(value).filter(([key]) => eventTypes.has(key));
+  return events.length === 1 && events[0][1] !== null &&
+    typeof events[0][1] === "object" && !Array.isArray(events[0][1]);
+}
 
 function validSecret(headerVal) {
   if (typeof headerVal !== "string") return false;
@@ -53,19 +107,82 @@ function validSecret(headerVal) {
   return got.length === SECRET.length && crypto.timingSafeEqual(got, SECRET);
 }
 
+let tail = Promise.resolve();
+let broken = false;
+function enqueue(update) {
+  const result = tail.then(async () => {
+    if (broken) throw new Error("Queue unavailable");
+    if (seen.has(update.update_id)) return;
+    const record = Buffer.from(JSON.stringify(update) + "\n");
+    if (size + record.length > MAX_QUEUE) throw new Error("Queue full");
+    try {
+      await queue.writeFile(record);
+      await queue.sync();
+    } catch (error) {
+      // A partial write makes further appends unsafe until restart/recovery.
+      broken = true;
+      throw error;
+    }
+    size += record.length;
+    seen.add(update.update_id);
+  });
+  tail = result.catch(() => {});
+  return result;
+}
+
 http.createServer((req, res) => {
   if (req.method !== "POST" || req.url !== "/tg-hook") {
     res.writeHead(404).end();
+    req.resume();
     return;
   }
   if (!validSecret(req.headers["x-telegram-bot-api-secret-token"])) {
     res.writeHead(403).end();
+    req.resume();
     return;
   }
-  // Read bounded body (e.g. max 1 MB), respond 200 fast, then handle update
-  res.writeHead(200).end("ok");
+  let length = 0;
+  let tooLarge = false;
+  const chunks = [];
+  req.on("data", chunk => {
+    length += chunk.length;
+    if (length > MAX_BODY) {
+      if (!tooLarge) res.writeHead(413).end();
+      tooLarge = true;
+      chunks.length = 0;
+    } else if (!tooLarge) {
+      chunks.push(chunk);
+    }
+  });
+  req.on("error", () => {
+    if (!res.headersSent && !res.destroyed) res.writeHead(400).end();
+  });
+  req.on("end", async () => {
+    if (tooLarge) return;
+    let update;
+    try {
+      update = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    } catch {
+      res.writeHead(400).end();
+      return;
+    }
+    if (!isUpdate(update)) {
+      res.writeHead(400).end();
+      return;
+    }
+    try {
+      await enqueue(update);
+      res.writeHead(200).end("ok");
+    } catch {
+      res.writeHead(503).end();
+    }
+  });
 }).listen(3100, "127.0.0.1");
 ```
+
+The example checks the update envelope: a non-negative safe integer `update_id` and exactly one recognised, object-valued event field. Update the event list when the Bot API adds types; unknown event types receive `400` rather than being silently discarded. It does not validate the event's full Telegram schema; a consumer must validate the fields it uses. Each JSONL record is the complete accepted update; duplicate `update_id` values are acknowledged without another record, including after a restart. The response is sent only after the append is flushed. A write or flush failure stops further acceptance until restart; an incomplete final record is discarded during recovery. Non-2xx responses leave delivery eligible for Telegram retry, subject to Telegram's retry limits.
+
+This is a bounded **journal, not a bot or a complete production queue**: it does not process updates, track completion, compact records, or run multiple listener processes. A separate consumer must read the journal, persist its own checkpoint and make its side effects idempotent across crashes; otherwise processing can happen more than once. Keep records and deduplication IDs for the required retry horizon before safely archiving or rotating them offline. When the 16 MiB journal fills, new updates receive `503` until an operator handles it; monitor capacity and failures. Restrict filesystem access and retention because updates may contain personal data. Use a real transactional queue for concurrent instances, automated retention, throughput or stronger recovery needs. Configure request timeouts, connection and rate limits at the proxy as well: the per-request body cap alone does not bound aggregate traffic. Disk hardware, filesystem and backups determine actual durability.
 
 Never put your bot token inside the URL path in logged reverse-proxy configs if you can avoid it; the secret header stays out of default access logs.
 

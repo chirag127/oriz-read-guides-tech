@@ -89,7 +89,7 @@ A home server rarely runs out of CPU first. It runs out of RAM and starts thrash
 | Observability (Prometheus + Grafana or lightweight logs) | 0.5 to 1.2 GB | Keep retention short (15 to 30 days) |
 | Headroom and page cache | 4+ GB | Do not fill 100 percent of RAM |
 
-If you also want to run local AI models with Ollama on the same laptop, read the AI hub's guide on [running LLMs locally on a 16 GB laptop](/blog/run-llm-locally-16gb-laptop/), because a 7B or 8B model alone takes 5 GB or more.
+If you also want to run local AI models with Ollama on the same laptop, read the AI hub's guide on [running LLMs locally on a 16 GB laptop](https://oriz.in/blog/ai/run-llm-locally-16gb-laptop/), because a 7B or 8B model alone takes 5 GB or more.
 
 ## 4. Networking without opening router ports
 

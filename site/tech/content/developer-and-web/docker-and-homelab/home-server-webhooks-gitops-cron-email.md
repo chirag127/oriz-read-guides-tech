@@ -42,29 +42,21 @@ Polling (`getUpdates`) works for quick tests, but webhooks let your bot sit idle
 2. **Compare with constant-time equality** (`crypto.timingSafeEqual` in Node.js or `hmac.compare_digest` in Python) and reject anything missing or mismatched with HTTP `403`.
 
 ```javascript
-import crypto from "node:crypto";
-import http from "node:http";
+import { createTelegramWebhook } from "../../../scripts/tg-webhook";
 
-const SECRET = Buffer.from(process.env.TG_WEBHOOK_SECRET || "", "utf8");
+// Fail-closed listener: requires a configured secret, bounds the body, and only
+// replies 200 after an authenticated update is durably queued (and handled).
+const { server } = createTelegramWebhook({
+  secret: process.env.TG_WEBHOOK_SECRET,
+  maxBodyBytes: 1_000_000,
+  queueDir: join(process.cwd(), "queue"),
+  onUpdate: async (update) => {
+    // Handle the update (message, callback query, etc.) here.
+    console.log("queued update:", update.update_id);
+  },
+});
 
-function validSecret(headerVal) {
-  if (typeof headerVal !== "string") return false;
-  const got = Buffer.from(headerVal, "utf8");
-  return got.length === SECRET.length && crypto.timingSafeEqual(got, SECRET);
-}
-
-http.createServer((req, res) => {
-  if (req.method !== "POST" || req.url !== "/tg-hook") {
-    res.writeHead(404).end();
-    return;
-  }
-  if (!validSecret(req.headers["x-telegram-bot-api-secret-token"])) {
-    res.writeHead(403).end();
-    return;
-  }
-  // Read bounded body (e.g. max 1 MB), respond 200 fast, then handle update
-  res.writeHead(200).end("ok");
-}).listen(3100, "127.0.0.1");
+server.listen(3100, "127.0.0.1");
 ```
 
 Never put your bot token inside the URL path in logged reverse-proxy configs if you can avoid it; the secret header stays out of default access logs.
